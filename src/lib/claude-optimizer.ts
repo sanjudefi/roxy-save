@@ -39,7 +39,7 @@ export function optimizeRequest(
     promptCache.set(key, { response: '', ts: now });
     if (promptCache.size > 1000) {
       // Evict oldest
-      const oldest = [...promptCache.entries()].sort((a, b) => a[1].ts - b[1].ts)[0];
+      const oldest = Array.from(promptCache.entries()).sort((a, b) => a[1].ts - b[1].ts)[0];
       promptCache.delete(oldest[0]);
     }
   }
