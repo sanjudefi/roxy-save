@@ -8,11 +8,8 @@ export function getClientIp(req: NextApiRequest): string {
   return req.socket?.remoteAddress ?? '127.0.0.1';
 }
 
-export function withRateLimit(
-  req: NextApiRequest,
-  res: NextApiResponse<ApiResponse>,
-  maxRpm?: number,
-): boolean {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function withRateLimit(req: NextApiRequest, res: NextApiResponse<any>, maxRpm?: number): boolean {
   const ip = getClientIp(req);
   if (!checkRateLimit(ip, maxRpm)) {
     res.status(429).json({ success: false, error: 'Too many requests. Please slow down.' });
@@ -21,11 +18,8 @@ export function withRateLimit(
   return true;
 }
 
-export function methodGuard(
-  req: NextApiRequest,
-  res: NextApiResponse<ApiResponse>,
-  allowed: string[],
-): boolean {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function methodGuard(req: NextApiRequest, res: NextApiResponse<any>, allowed: string[]): boolean {
   if (!allowed.includes(req.method ?? '')) {
     res.setHeader('Allow', allowed.join(', '));
     res.status(405).json({ success: false, error: `Method ${req.method} not allowed` });
@@ -38,6 +32,7 @@ export function ok<T>(res: NextApiResponse<ApiResponse<T>>, data: T, status = 20
   return res.status(status).json({ success: true, data });
 }
 
-export function err(res: NextApiResponse<ApiResponse>, message: string, status = 400) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function err(res: NextApiResponse<any>, message: string, status = 400) {
   return res.status(status).json({ success: false, error: message });
 }
